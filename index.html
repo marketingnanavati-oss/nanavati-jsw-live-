@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSW Motors | The Beginning – Live</title>
+  <meta name="description" content="Watch The Beginning – JSW Motors live. Connect with Nanavati JSW Motors for updates and enquiries.">
+  <meta name="theme-color" content="#050505">
+
+  <!-- Replace G-XXXXXXXXXX with your GA4 Measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+
+    // Preserve campaign attribution from the incoming URL.
+    const campaignParams = new URLSearchParams(window.location.search);
+    const attribution = {
+      utm_source: campaignParams.get('utm_source') || '(direct)',
+      utm_medium: campaignParams.get('utm_medium') || '(none)',
+      utm_campaign: campaignParams.get('utm_campaign') || '(not set)',
+      utm_content: campaignParams.get('utm_content') || '(not set)'
+    };
+    gtag('event', 'landing_page_view', attribution);
+  </script>
+
+  <!-- Replace 000000000000000 with your Meta Pixel ID. Remove this block if not using Meta Pixel. -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+    }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '000000000000000');
+    fbq('track', 'PageView');
+  </script>
+
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#050505;color:#fff;font-family:Arial,Helvetica,sans-serif}
+    .wrap{max-width:1080px;margin:auto;padding:22px}
+    header{display:flex;justify-content:center;align-items:center;padding:12px 0 24px}
+    header img{width:min(390px,80%);height:auto;object-fit:contain}
+    .eyebrow{color:#bdbdbd;text-align:center;letter-spacing:3px;font-size:12px;text-transform:uppercase}
+    h1{text-align:center;font-size:clamp(30px,6vw,58px);line-height:1.05;margin:12px 0}
+    .sub{text-align:center;color:#c8c8c8;margin:0 auto 26px;max-width:650px;line-height:1.6}
+    .video{position:relative;width:100%;aspect-ratio:16/9;background:#111;border:1px solid #333;border-radius:14px;overflow:hidden}
+    .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0}
+    .btn{display:inline-block;padding:15px 22px;border-radius:8px;text-decoration:none;font-weight:700;text-align:center}
+    .primary{background:#fff;color:#050505}
+    .secondary{border:1px solid #777;color:#fff}
+    .note{text-align:center;color:#999;font-size:13px;line-height:1.6}
+    footer{border-top:1px solid #292929;margin-top:36px;padding:20px 0;color:#888;text-align:center;font-size:12px}
+    @media(max-width:560px){.wrap{padding:15px}.btn{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header><img src="jsw-motors-logo.jpeg" alt="JSW Motors"></header>
+    <p class="eyebrow">Presented by Nanavati JSW Motors</p>
+    <h1>THE BEGINNING</h1>
+    <p class="sub">Watch the JSW Motors live event here. Stay connected with Nanavati JSW Motors for updates, enquiries and test-drive information.</p>
+
+    <section class="video" aria-label="JSW Motors YouTube live video">
+      <div id="yt-player"></div>
+    </section>
+
+    <div class="actions">
+      <a class="btn primary" id="whatsapp-cta" href="#" target="_blank" rel="noopener">WhatsApp Enquiry</a>
+      <a class="btn secondary" id="testdrive-cta" href="#" target="_blank" rel="noopener">Book a Test Drive</a>
+    </div>
+    <p class="note">If the live video does not load here, <a href="https://www.youtube.com/live/3uBvLqIdebA" target="_blank" rel="noopener" style="color:#fff">watch it on YouTube</a>.</p>
+    <footer>© Nanavati JSW Motors. All rights reserved.</footer>
+  </main>
+
+  <script>
+    // IMPORTANT: Replace with Nanavati JSW Motors' WhatsApp number, digits only, including country code.
+    const WHATSAPP_NUMBER = '91XXXXXXXXXX';
+    const WHATSAPP_TEXT = 'Hello Nanavati JSW Motors, I watched The Beginning live. Please share more details.';
+    const whatsappUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(WHATSAPP_TEXT);
+    document.getElementById('whatsapp-cta').href = whatsappUrl;
+    document.getElementById('testdrive-cta').href = whatsappUrl;
+
+    function trackEvent(name, params={}) {
+      const payload = {...attribution, ...params};
+      if (typeof gtag === 'function') gtag('event', name, payload);
+      if (typeof fbq === 'function') fbq('trackCustom', name, payload);
+    }
+
+    document.getElementById('whatsapp-cta').addEventListener('click', () => {
+      trackEvent('whatsapp_enquiry_click', {button_location:'below_video'});
+      if (typeof fbq === 'function') fbq('track', 'Contact');
+    });
+    document.getElementById('testdrive-cta').addEventListener('click', () => {
+      trackEvent('test_drive_click', {button_location:'below_video'});
+      if (typeof fbq === 'function') fbq('track', 'Lead');
+    });
+
+    // YouTube IFrame Player API: measures activity on this landing page only.
+    let player, progressTimer, firedMilestones = {};
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('yt-player', {
+        videoId: '3uBvLqIdebA',
+        playerVars: { autoplay: 0, controls: 1, rel: 0, playsinline: 1, enablejsapi: 1 },
+        events: { onStateChange: onPlayerStateChange }
+      });
+    }
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        trackEvent('youtube_video_play', {video_id:'3uBvLqIdebA', video_title:'The Beginning'});
+        clearInterval(progressTimer);
+        progressTimer = setInterval(checkProgress, 1000);
+      } else if (event.data === YT.PlayerState.PAUSED) {
+        trackEvent('youtube_video_pause', {video_id:'3uBvLqIdebA'});
+        clearInterval(progressTimer);
+      } else if (event.data === YT.PlayerState.ENDED) {
+        trackEvent('youtube_video_complete', {video_id:'3uBvLqIdebA'});
+        clearInterval(progressTimer);
+      }
+    }
+    function checkProgress() {
+      if (!player || !player.getDuration || !player.getCurrentTime) return;
+      const duration = player.getDuration();
+      if (!duration) return;
+      const percent = Math.floor((player.getCurrentTime() / duration) * 100);
+      [25,50,75].forEach(mark => {
+        if (percent >= mark && !firedMilestones[mark]) {
+          firedMilestones[mark] = true;
+          trackEvent('youtube_video_progress', {video_id:'3uBvLqIdebA', video_percent:mark});
+        }
+      });
+    }
+    const ytTag = document.createElement('script');
+    ytTag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytTag);
+  </script>
+</body>
+</html>
