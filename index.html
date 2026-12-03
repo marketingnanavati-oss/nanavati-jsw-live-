@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JSW Motors | The Beginning – Live</title>
-  <meta name="description" content="Watch The Beginning – JSW Motors live. Connect with Nanavati JSW Motors for updates and enquiries.">
+  <title>Nanavati JSW Motors | The Beginning</title>
+  <meta name="description" content="Watch JSW Motors The Beginning and connect with Nanavati JSW Motors, Surat.">
   <meta name="theme-color" content="#050505">
 
   <!-- Replace G-XXXXXXXXXX with your GA4 Measurement ID -->
@@ -15,7 +15,6 @@
     gtag('js', new Date());
     gtag('config', 'G-XXXXXXXXXX');
 
-    // Preserve campaign attribution from the incoming URL.
     const campaignParams = new URLSearchParams(window.location.search);
     const attribution = {
       utm_source: campaignParams.get('utm_source') || '(direct)',
@@ -54,8 +53,11 @@
     .btn{display:inline-block;padding:15px 22px;border-radius:8px;text-decoration:none;font-weight:700;text-align:center}
     .primary{background:#fff;color:#050505}
     .secondary{border:1px solid #777;color:#fff}
+    .instagram{background:#d62976;color:#fff}
+    .social{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:18px 0}
+    .social a{color:#fff;text-decoration:none}
     .note{text-align:center;color:#999;font-size:13px;line-height:1.6}
-    footer{border-top:1px solid #292929;margin-top:36px;padding:20px 0;color:#888;text-align:center;font-size:12px}
+    footer{border-top:1px solid #292929;margin-top:36px;padding:20px 0;color:#aaa;text-align:center;font-size:13px;line-height:1.8}
     @media(max-width:560px){.wrap{padding:15px}.btn{width:100%}}
   </style>
 </head>
@@ -64,23 +66,33 @@
     <header><img src="jsw-motors-logo.jpeg" alt="JSW Motors"></header>
     <p class="eyebrow">Presented by Nanavati JSW Motors</p>
     <h1>THE BEGINNING</h1>
-    <p class="sub">Watch the JSW Motors live event here. Stay connected with Nanavati JSW Motors for updates, enquiries and test-drive information.</p>
+    <p class="sub">Watch the JSW Motors event and stay connected with Nanavati JSW Motors, Surat, for updates, enquiries and test-drive information.</p>
 
-    <section class="video" aria-label="JSW Motors YouTube live video">
+    <section class="video" aria-label="JSW Motors YouTube video">
       <div id="yt-player"></div>
     </section>
 
     <div class="actions">
       <a class="btn primary" id="whatsapp-cta" href="#" target="_blank" rel="noopener">WhatsApp Enquiry</a>
       <a class="btn secondary" id="testdrive-cta" href="#" target="_blank" rel="noopener">Book a Test Drive</a>
+      <a class="btn instagram" id="instagram-cta" href="https://www.instagram.com/jswmotors.surat/" target="_blank" rel="noopener">Follow @jswmotors.surat</a>
     </div>
-    <p class="note">If the live video does not load here, <a href="https://www.youtube.com/live/3uBvLqIdebA" target="_blank" rel="noopener" style="color:#fff">watch it on YouTube</a>.</p>
-    <footer>© Nanavati JSW Motors. All rights reserved.</footer>
+
+    <p class="note">If the video does not load here, <a href="https://www.youtube.com/live/3uBvLqIdebA" target="_blank" rel="noopener" style="color:#fff">watch it directly on YouTube</a>.</p>
+    <div class="social">
+      <a id="instagram-profile" href="https://www.instagram.com/jswmotors.surat/" target="_blank" rel="noopener">Instagram: @jswmotors.surat</a>
+      <span>•</span>
+      <a href="https://wa.me/919274006258" target="_blank" rel="noopener">WhatsApp: +91 92740 06258</a>
+    </div>
+    <footer>
+      <strong>NANAVATI JSW MOTORS</strong><br>
+      Piplod | Pal, Surat<br>
+      Enquiries: +91 92740 06258
+    </footer>
   </main>
 
   <script>
-    // IMPORTANT: Replace with Nanavati JSW Motors' WhatsApp number, digits only, including country code.
-    const WHATSAPP_NUMBER = '91XXXXXXXXXX';
+    const WHATSAPP_NUMBER = '919274006258';
     const WHATSAPP_TEXT = 'Hello Nanavati JSW Motors, I watched The Beginning live. Please share more details.';
     const whatsappUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(WHATSAPP_TEXT);
     document.getElementById('whatsapp-cta').href = whatsappUrl;
@@ -93,26 +105,32 @@
     }
 
     document.getElementById('whatsapp-cta').addEventListener('click', () => {
-      trackEvent('whatsapp_enquiry_click', {button_location:'below_video'});
+      trackEvent('whatsapp_enquiry_click', {button_location:'below_video', phone_number:'+919274006258'});
       if (typeof fbq === 'function') fbq('track', 'Contact');
     });
     document.getElementById('testdrive-cta').addEventListener('click', () => {
       trackEvent('test_drive_click', {button_location:'below_video'});
       if (typeof fbq === 'function') fbq('track', 'Lead');
     });
+    document.getElementById('instagram-cta').addEventListener('click', () => {
+      trackEvent('instagram_profile_click', {instagram_handle:'jswmotors.surat'});
+    });
+    document.getElementById('instagram-profile').addEventListener('click', () => {
+      trackEvent('instagram_profile_click', {instagram_handle:'jswmotors.surat', link_location:'footer'});
+    });
 
-    // YouTube IFrame Player API: measures activity on this landing page only.
+    // Tracks play, pause, 25%, 50%, 75% and completion on this embedded player only.
     let player, progressTimer, firedMilestones = {};
     function onYouTubeIframeAPIReady() {
       player = new YT.Player('yt-player', {
         videoId: '3uBvLqIdebA',
-        playerVars: { autoplay: 0, controls: 1, rel: 0, playsinline: 1, enablejsapi: 1 },
-        events: { onStateChange: onPlayerStateChange }
+        playerVars: {autoplay:0, controls:1, rel:0, playsinline:1, enablejsapi:1},
+        events: {onStateChange:onPlayerStateChange}
       });
     }
     function onPlayerStateChange(event) {
       if (event.data === YT.PlayerState.PLAYING) {
-        trackEvent('youtube_video_play', {video_id:'3uBvLqIdebA', video_title:'The Beginning'});
+        trackEvent('youtube_video_play', {video_id:'3uBvLqIdebA'});
         clearInterval(progressTimer);
         progressTimer = setInterval(checkProgress, 1000);
       } else if (event.data === YT.PlayerState.PAUSED) {
@@ -127,7 +145,7 @@
       if (!player || !player.getDuration || !player.getCurrentTime) return;
       const duration = player.getDuration();
       if (!duration) return;
-      const percent = Math.floor((player.getCurrentTime() / duration) * 100);
+      const percent = Math.floor((player.getCurrentTime()/duration)*100);
       [25,50,75].forEach(mark => {
         if (percent >= mark && !firedMilestones[mark]) {
           firedMilestones[mark] = true;
